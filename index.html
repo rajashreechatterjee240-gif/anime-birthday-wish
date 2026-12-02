@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(160deg,#160b38,#642b78,#f18aab);
+}
+
+.scene {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#ffc8e0 1px,transparent 1px);
+  background-size: 45px 45px,75px 75px;
+  animation: sparkle 5s linear infinite;
+}
+
+@keyframes sparkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-75px); }
+}
+
+.content {
+  z-index: 2;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(40px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.anime {
+  font-size: 100px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px pink);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-20px);}
+}
+
+h1 {
+  font-size: clamp(32px,9vw,55px);
+  color: #ffe0f0;
+  text-shadow: 0 0 20px #ff69b4;
+  margin: 15px 0;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 15px auto;
+}
+
+button {
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: #ff70ae;
+  color: white;
+  font-size: 17px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px #ff9ac7;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#surprise {
+  display: none;
+  animation: appear 2s ease;
+}
+
+.cake {
+  font-size: 85px;
+  animation: float 2s infinite;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 25px;
+  animation: rise 7s linear infinite;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#final {
+  font-size: 20px;
+  color: #ffe1f0;
+  margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="stars"></div>
+
+  <div class="content" id="intro">
+    <div class="anime">🌸 🧸 🌸</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p class="message">
+      Today is your special day! ❤️<br>
+      A little anime world made just for you.
+    </p>
+
+    <button onclick="startSurprise()">
+      Open Your Surprise 💌
+    </button>
+  </div>
+
+  <div class="content" id="surprise">
+
+    <div class="anime">🌙 ✨ 🦋</div>
+
+    <h1>Happy Birthday, Dear! ❤️</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+      May your life always shine like the stars.
+      May every dream come true.
+      Keep smiling, keep shining and never stop
+      being amazing!
+    </p>
+
+    <div id="final">
+      You deserve all the happiness in the world! 💗
+    </div>
+
+    <button onclick="makeHearts()">
+      More Love ❤️
+    </button>
+
+  </div>
+</div>
+
+<script>
+function startSurprise() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  makeHearts();
+}
+
+function makeHearts() {
+  for(let i=0; i<15; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💗","🌸","✨","🦋"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + "%";
+    heart.style.animationDuration = (4+Math.random()*5)+"s";
+    document.querySelector(".scene").appendChild(heart);
+
+    setTimeout(()=>heart.remove(),9000);
+  }
+}
+</script>
+
+</body>
+</html>
